@@ -1,0 +1,928 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>صُحبة — رفيقك اليومي في العبادة والصحبة الصالحة | قريباً</title>
+  <meta name="description" content="تطبيق صُحبة — مواقيت الصلاة، المصحف الشريف، التسبيح، ومجموعات الصحبة الصالحة على أندرويد والويب. قريباً." />
+  <meta name="theme-color" content="#0A1628" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --navy-deep: #0A1628;
+      --navy-surface: #10203A;
+      --navy-elevated: #15294A;
+      --emerald-deep: #0D6E52;
+      --emerald-bright: #10B981;
+      --gold: #D4AF37;
+      --gold-soft: rgba(212, 175, 55, 0.22);
+      --gold-faint: rgba(212, 175, 55, 0.08);
+      --ivory: #F4F1EA;
+      --slate: #9FB0C8;
+      --border-subtle: rgba(244, 241, 234, 0.1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--navy-deep);
+      color: var(--ivory);
+      font-family: 'Cairo', system-ui, -apple-system, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      min-height: 100vh;
+      background:
+        radial-gradient(ellipse 80% 50% at 50% -10%, rgba(13, 110, 82, 0.28), transparent 65%),
+        radial-gradient(ellipse 50% 40% at 15% 85%, rgba(212, 175, 55, 0.08), transparent 60%),
+        var(--navy-deep);
+      color: var(--ivory);
+      line-height: 1.75;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Subtle architectural geometric background */
+    .geo-backdrop {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.055;
+      background-image: url("data:image/svg+xml,%3Csvg width='96' height='96' viewBox='0 0 96 96' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23D4AF37' stroke-width='0.9'%3E%3Cpath d='M48 4L60 36L92 48L60 60L48 92L36 60L4 48L36 36Z'/%3E%3Crect x='24' y='24' width='48' height='48' transform='rotate(45 48 48)'/%3E%3Ccircle cx='48' cy='48' r='10'/%3E%3C/g%3E%3C/svg%3E");
+      background-size: 96px 96px;
+    }
+
+    .page-shell {
+      position: relative;
+      z-index: 1;
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 2rem 1.5rem 3.5rem;
+    }
+
+    /* Top Bar */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding-bottom: 1.5rem;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .brand-lockup {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
+      text-decoration: none;
+      color: var(--ivory);
+    }
+
+    .brand-mark {
+      width: 40px;
+      height: 40px;
+      display: grid;
+      place-items: center;
+      border-radius: 12px;
+      background: linear-gradient(145deg, rgba(13, 110, 82, 0.35), rgba(16, 32, 58, 0.9));
+      border: 1px solid var(--gold-soft);
+      flex-shrink: 0;
+    }
+
+    .brand-name {
+      font-family: 'Amiri', Georgia, serif;
+      font-size: 1.65rem;
+      font-weight: 700;
+      line-height: 1.1;
+      letter-spacing: 0.01em;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.4rem 0.9rem;
+      border-radius: 999px;
+      background: rgba(13, 110, 82, 0.22);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      color: #D7F5EA;
+      font-size: 0.875rem;
+      font-weight: 500;
+      white-space: nowrap;
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--emerald-bright);
+      box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.2);
+      animation: pulse-dot 2.4s ease-in-out infinite;
+    }
+
+    @keyframes pulse-dot {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(0.85); opacity: 0.65; }
+    }
+
+    /* Main Hero Split */
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: 3rem;
+      align-items: center;
+      padding: 3.5rem 0 3rem;
+    }
+
+    .hero-copy {
+      animation: rise-in 0.7s ease-out both;
+    }
+
+    @keyframes rise-in {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .bismillah {
+      font-family: 'Amiri', Georgia, serif;
+      font-size: 1.25rem;
+      color: var(--gold);
+      margin-bottom: 0.9rem;
+      letter-spacing: 0.02em;
+    }
+
+    h1 {
+      font-family: 'Amiri', Georgia, serif;
+      font-size: clamp(2.4rem, 5vw, 3.6rem);
+      font-weight: 700;
+      line-height: 1.22;
+      color: var(--ivory);
+      margin-bottom: 1.15rem;
+    }
+
+    .hero-lead {
+      font-size: 1.08rem;
+      color: var(--slate);
+      max-width: 52ch;
+      margin-bottom: 2rem;
+    }
+
+    .platform-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-bottom: 2rem;
+    }
+
+    .platform-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.5rem 0.95rem;
+      border-radius: 10px;
+      background: var(--navy-surface);
+      border: 1px solid var(--border-subtle);
+      color: var(--ivory);
+      font-size: 0.92rem;
+      font-weight: 500;
+    }
+
+    .platform-tag svg {
+      color: var(--gold);
+      flex-shrink: 0;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.85rem;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.55rem;
+      padding: 0.8rem 1.4rem;
+      border-radius: 12px;
+      border: 1px solid rgba(16, 185, 129, 0.5);
+      background: linear-gradient(135deg, var(--emerald-deep), #0F8462);
+      color: #FFFFFF;
+      font-family: inherit;
+      font-size: 0.98rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.16s ease, box-shadow 0.2s ease, background 0.2s ease;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 10px 26px rgba(13, 110, 82, 0.35);
+    }
+
+    .btn-primary:active {
+      transform: scale(0.98);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.8rem 1.25rem;
+      border-radius: 12px;
+      border: 1px solid var(--gold-soft);
+      background: rgba(212, 175, 55, 0.06);
+      color: var(--ivory);
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 500;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background 0.2s ease, border-color 0.2s ease;
+    }
+
+    .btn-secondary:hover {
+      background: rgba(212, 175, 55, 0.14);
+      border-color: rgba(212, 175, 55, 0.45);
+    }
+
+    button:focus-visible, a:focus-visible {
+      outline: 2px solid var(--gold);
+      outline-offset: 3px;
+    }
+
+    /* Interactive Tasbeeh Preview Sanctuary */
+    .tasbeeh-panel {
+      background: linear-gradient(170deg, rgba(16, 32, 58, 0.92), rgba(10, 22, 40, 0.96));
+      border: 1px solid var(--gold-soft);
+      border-radius: 24px;
+      padding: 1.75rem 1.5rem 1.5rem;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.38);
+    }
+
+    .tasbeeh-panel::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+      opacity: 0.65;
+    }
+
+    .tasbeeh-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 1.2rem;
+    }
+
+    .tasbeeh-title {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--gold);
+    }
+
+    .reset-btn {
+      background: transparent;
+      border: 1px solid var(--border-subtle);
+      color: var(--slate);
+      font-family: inherit;
+      font-size: 0.82rem;
+      padding: 0.3rem 0.7rem;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: color 0.18s ease, border-color 0.18s ease;
+    }
+
+    .reset-btn:hover {
+      color: var(--ivory);
+      border-color: rgba(244, 241, 234, 0.3);
+    }
+
+    .dhikr-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .dhikr-chip {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border-subtle);
+      color: var(--slate);
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 500;
+      padding: 0.38rem 0.78rem;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .dhikr-chip:hover {
+      color: var(--ivory);
+      border-color: rgba(212, 175, 55, 0.35);
+    }
+
+    .dhikr-chip.active {
+      background: rgba(13, 110, 82, 0.35);
+      border-color: var(--emerald-bright);
+      color: #FFFFFF;
+    }
+
+    .counter-stage {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 0.5rem 0 0.75rem;
+    }
+
+    .tasbeeh-ring-btn {
+      position: relative;
+      width: 196px;
+      height: 196px;
+      border-radius: 50%;
+      border: none;
+      background: radial-gradient(circle at 35% 30%, rgba(16, 185, 129, 0.16), rgba(10, 22, 40, 0.92) 72%);
+      color: var(--ivory);
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      transition: transform 0.1s ease;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+
+    .tasbeeh-ring-btn:active {
+      transform: scale(0.96);
+    }
+
+    .ring-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      transform: rotate(-90deg);
+    }
+
+    .ring-track {
+      fill: none;
+      stroke: rgba(244, 241, 234, 0.1);
+      stroke-width: 6;
+    }
+
+    .ring-progress {
+      fill: none;
+      stroke: var(--emerald-bright);
+      stroke-width: 6;
+      stroke-linecap: round;
+      transition: stroke-dashoffset 0.22s ease, stroke 0.22s ease;
+    }
+
+    .ring-progress.completed {
+      stroke: var(--gold);
+    }
+
+    .ring-inner {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 0 1rem;
+    }
+
+    .ring-dhikr {
+      font-family: 'Amiri', Georgia, serif;
+      font-size: 1.35rem;
+      color: var(--ivory);
+      line-height: 1.3;
+      margin-bottom: 0.25rem;
+    }
+
+    .ring-count {
+      font-size: 2.35rem;
+      font-weight: 700;
+      line-height: 1.1;
+      color: var(--gold);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .ring-target {
+      font-size: 0.85rem;
+      color: var(--slate);
+      margin-top: 0.2rem;
+    }
+
+    .tasbeeh-hint {
+      margin-top: 1rem;
+      font-size: 0.84rem;
+      color: var(--slate);
+      text-align: center;
+    }
+
+    /* Features Band (Editorial 2x2 Grid with Hairline Dividers, not generic SaaS cards) */
+    .pillars-section {
+      margin-top: 1.5rem;
+      padding-top: 2.5rem;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .section-heading {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-bottom: 1.75rem;
+    }
+
+    .section-heading h2 {
+      font-family: 'Amiri', Georgia, serif;
+      font-size: 1.85rem;
+      font-weight: 700;
+      color: var(--ivory);
+    }
+
+    .section-heading p {
+      color: var(--slate);
+      font-size: 0.95rem;
+    }
+
+    .pillars-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      border: 1px solid var(--border-subtle);
+      border-radius: 18px;
+      overflow: hidden;
+      background: rgba(16, 32, 58, 0.45);
+    }
+
+    .pillar-item {
+      padding: 1.6rem 1.75rem;
+      border-bottom: 1px solid var(--border-subtle);
+      border-left: 1px solid var(--border-subtle);
+      display: flex;
+      gap: 1rem;
+      align-items: flex-start;
+    }
+
+    .pillar-item:nth-child(2n) {
+      border-left: none;
+    }
+
+    .pillar-item:nth-last-child(-n+2) {
+      border-bottom: none;
+    }
+
+    .pillar-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: var(--gold-faint);
+      border: 1px solid var(--gold-soft);
+      color: var(--gold);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      margin-top: 0.15rem;
+    }
+
+    .pillar-item h3 {
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--ivory);
+      margin-bottom: 0.35rem;
+    }
+
+    .pillar-item p {
+      font-size: 0.93rem;
+      color: var(--slate);
+      line-height: 1.7;
+    }
+
+    /* Footer */
+    .footer {
+      margin-top: 3rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--border-subtle);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      color: var(--slate);
+      font-size: 0.88rem;
+    }
+
+    .footer-verse {
+      font-family: 'Amiri', Georgia, serif;
+      font-size: 1.12rem;
+      color: var(--gold);
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 1.5rem;
+      left: 50%;
+      transform: translateX(-50%) translateY(24px);
+      background: var(--navy-elevated);
+      border: 1px solid var(--emerald-bright);
+      color: var(--ivory);
+      padding: 0.7rem 1.25rem;
+      border-radius: 12px;
+      font-size: 0.92rem;
+      font-weight: 500;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s ease, transform 0.22s ease;
+      z-index: 50;
+    }
+
+    .toast.visible {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* Responsive */
+    @media (max-width: 820px) {
+      .hero {
+        grid-template-columns: 1fr;
+        gap: 2.25rem;
+        padding: 2.25rem 0 2rem;
+      }
+
+      .pillars-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .pillar-item {
+        border-left: none;
+        border-bottom: 1px solid var(--border-subtle);
+      }
+
+      .pillar-item:last-child {
+        border-bottom: none;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .page-shell {
+        padding: 1.25rem 1rem 2.5rem;
+      }
+
+      .topbar {
+        flex-wrap: wrap;
+      }
+
+      .hero-actions {
+        flex-direction: column;
+        align-items: stretch;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="geo-backdrop" aria-hidden="true"></div>
+
+  <div class="page-shell">
+    <header class="topbar">
+      <a href="#top" class="brand-lockup" id="top">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#D4AF37" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+            <path d="M19 3v4" />
+            <path d="M21 5h-4" />
+          </svg>
+        </span>
+        <span class="brand-name">صُحبة</span>
+      </a>
+      <span class="status-pill">
+        <span class="status-dot" aria-hidden="true"></span>
+        تحت التطوير — الإطلاق قريباً
+      </span>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="hero-copy">
+          <p class="bismillah">بسم الله الرحمن الرحيم</p>
+          <h1>عبادتك اليومية، ومعها الصحبة الصالحة التي تُعينك</h1>
+          <p class="hero-lead">
+            تطبيق <strong>صُحبة</strong> يجمع مواقيت الصلاة، المصحف الشريف، التسبيح، ومجموعات التحديات الإيمانية الخاصة مع أصحابك في تجربة هادئة متزامنة بين الأندرويد والويب.
+          </p>
+
+          <div class="platform-row">
+            <span class="platform-tag">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="6" y="2" width="12" height="20" rx="2.5" />
+                <line x1="12" y1="18" x2="12.01" y2="18" />
+              </svg>
+              تطبيق أندرويد أصلي
+            </span>
+            <span class="platform-tag">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="9" />
+                <path d="M3.6 9h16.8M3.6 15h16.8M12 3a14 14 0 0 0 0 18M12 3a14 14 0 0 1 0 18" />
+              </svg>
+              نسخة ويب متزامنة
+            </span>
+          </div>
+
+          <div class="hero-actions">
+            <button type="button" class="btn-primary" id="shareBtn">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
+                <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
+              </svg>
+              انسخ رابط صُحبة
+            </button>
+            <a href="#pillars" class="btn-secondary">تعرّف على المزايا</a>
+          </div>
+        </div>
+
+        <aside class="tasbeeh-panel" aria-label="تجربة المسبحة الإلكترونية">
+          <div class="tasbeeh-header">
+            <span class="tasbeeh-title">جرّب المسبحة الآن</span>
+            <button type="button" class="reset-btn" id="resetBtn">تصفير</button>
+          </div>
+
+          <div class="dhikr-chips" role="tablist" aria-label="اختر الذكر">
+            <button type="button" class="dhikr-chip active" data-dhikr="سبحان الله" data-target="33" role="tab" aria-selected="true">سبحان الله</button>
+            <button type="button" class="dhikr-chip" data-dhikr="الحمد لله" data-target="33" role="tab" aria-selected="false">الحمد لله</button>
+            <button type="button" class="dhikr-chip" data-dhikr="الله أكبر" data-target="33" role="tab" aria-selected="false">الله أكبر</button>
+            <button type="button" class="dhikr-chip" data-dhikr="أستغفر الله" data-target="100" role="tab" aria-selected="false">أستغفر الله</button>
+          </div>
+
+          <div class="counter-stage">
+            <button type="button" class="tasbeeh-ring-btn" id="tasbeehBtn" aria-label="اضغط للتسبيح">
+              <svg class="ring-svg" viewBox="0 0 200 200" aria-hidden="true">
+                <circle class="ring-track" cx="100" cy="100" r="88" />
+                <circle class="ring-progress" id="ringProgress" cx="100" cy="100" r="88" />
+              </svg>
+              <span class="ring-inner">
+                <span class="ring-dhikr" id="activeDhikr">سبحان الله</span>
+                <span class="ring-count" id="countDisplay">0</span>
+                <span class="ring-target" id="targetDisplay">من 33</span>
+              </span>
+            </button>
+            <p class="tasbeeh-hint" id="tasbeehHint">اضغط على الدائرة أو زر المسافة للتسبيح</p>
+          </div>
+        </aside>
+      </section>
+
+      <section class="pillars-section" id="pillars">
+        <div class="section-heading">
+          <h2>ماذا ستجد في الإصدار الأول؟</h2>
+          <p>تجربة نظيفة وسريعة تركز على الأساسيات بدون تشتيت</p>
+        </div>
+
+        <div class="pillars-grid">
+          <article class="pillar-item">
+            <div class="pillar-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="9" />
+                <polyline points="12 7 12 12 15.5 14" />
+              </svg>
+            </div>
+            <div>
+              <h3>مواقيت الصلاة بدقة</h3>
+              <p>مواقيت الفروض اليومية والعدّ التنازلي للصلاة القادمة بحساب الهيئة المصرية العامة للمساحة ومختلف الدول.</p>
+            </div>
+          </article>
+
+          <article class="pillar-item">
+            <div class="pillar-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20" />
+              </svg>
+            </div>
+            <div>
+              <h3>المصحف الشريف كاملاً</h3>
+              <p>٦٠٤ صفحة بالرسم العثماني الواضح مع الوضع الليلي وحفظ تلقائي لآخر صفحة قرأتها على كل أجهزتك.</p>
+            </div>
+          </article>
+
+          <article class="pillar-item">
+            <div class="pillar-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+                <circle cx="9" cy="7" r="4" />
+                <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
+                <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+              </svg>
+            </div>
+            <div>
+              <h3>الصحبة الصالحة والتحديات</h3>
+              <p>مجموعات خاصة مع أصحابك بتحديات يومية مشتركة، والانضمام بكود خاص وبموافقة مسبقة لحماية الخصوصية.</p>
+            </div>
+          </article>
+
+          <article class="pillar-item">
+            <div class="pillar-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
+                <path d="M3 3v5h5" />
+                <path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16" />
+                <path d="M16 16h5v5" />
+              </svg>
+            </div>
+            <div>
+              <h3>حساب واحد متزامن</h3>
+              <p>ابدأ وردك من الموبايل وكمله من المتصفح بسلاسة تامة مع حفظ تقدمك وأورادك ومجموعاتك لحظياً.</p>
+            </div>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p class="footer-verse">﴿وَتَعَاوَنُوا عَلَى الْبِرِّ وَالتَّقْوَى﴾</p>
+      <p>© 2026 صُحبة (Sohba) — جميع الحقوق محفوظة</p>
+    </footer>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      const RADIUS = 88;
+      const CIRCUMFERENCE = 2 * Math.PI * RADIUS;
+
+      const ringProgress = document.getElementById('ringProgress');
+      const countDisplay = document.getElementById('countDisplay');
+      const targetDisplay = document.getElementById('targetDisplay');
+      const activeDhikrEl = document.getElementById('activeDhikr');
+      const tasbeehHint = document.getElementById('tasbeehHint');
+      const tasbeehBtn = document.getElementById('tasbeehBtn');
+      const resetBtn = document.getElementById('resetBtn');
+      const shareBtn = document.getElementById('shareBtn');
+      const toastEl = document.getElementById('toast');
+      const chips = document.querySelectorAll('.dhikr-chip');
+
+      ringProgress.style.strokeDasharray = String(CIRCUMFERENCE);
+      ringProgress.style.strokeDashoffset = String(CIRCUMFERENCE);
+
+      const state = {
+        dhikr: 'سبحان الله',
+        target: 33,
+        counts: {
+          'سبحان الله': 0,
+          'الحمد لله': 0,
+          'الله أكبر': 0,
+          'أستغفر الله': 0
+        }
+      };
+
+      try {
+        const saved = localStorage.getItem('sohba_preview_tasbeeh');
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          if (parsed && typeof parsed === 'object') {
+            Object.keys(state.counts).forEach(function (key) {
+              if (typeof parsed[key] === 'number' && parsed[key] >= 0) {
+                state.counts[key] = parsed[key];
+              }
+            });
+          }
+        }
+      } catch (e) {
+        // Ignore storage errors in sandboxed iframes
+      }
+
+      let toastTimer = null;
+      function showToast(message) {
+        toastEl.textContent = message;
+        toastEl.classList.add('visible');
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          toastEl.classList.remove('visible');
+        }, 2600);
+      }
+
+      function persist() {
+        try {
+          localStorage.setItem('sohba_preview_tasbeeh', JSON.stringify(state.counts));
+        } catch (e) {
+          // Ignore storage errors
+        }
+      }
+
+      function render() {
+        const current = state.counts[state.dhikr] || 0;
+        const ratio = Math.min(current / state.target, 1);
+        const offset = CIRCUMFERENCE * (1 - ratio);
+
+        activeDhikrEl.textContent = state.dhikr;
+        countDisplay.textContent = String(current);
+        targetDisplay.textContent = 'من ' + state.target;
+        ringProgress.style.strokeDashoffset = String(offset);
+
+        if (current >= state.target) {
+          ringProgress.classList.add('completed');
+          tasbeehHint.textContent = 'تقبل الله — أتممت الورد، ويمكنك المتابعة أو اختيار ذكر آخر';
+        } else {
+          ringProgress.classList.remove('completed');
+          tasbeehHint.textContent = 'اضغط على الدائرة أو زر المسافة للتسبيح';
+        }
+      }
+
+      function increment() {
+        state.counts[state.dhikr] = (state.counts[state.dhikr] || 0) + 1;
+        persist();
+        render();
+        if (state.counts[state.dhikr] === state.target) {
+          showToast('تقبل الله! أتممت ' + state.target + ' من «' + state.dhikr + '»');
+        }
+      }
+
+      tasbeehBtn.addEventListener('click', increment);
+
+      resetBtn.addEventListener('click', function () {
+        state.counts[state.dhikr] = 0;
+        persist();
+        render();
+        showToast('تم تصفير عداد «' + state.dhikr + '»');
+      });
+
+      chips.forEach(function (chip) {
+        chip.addEventListener('click', function () {
+          chips.forEach(function (c) {
+            c.classList.remove('active');
+            c.setAttribute('aria-selected', 'false');
+          });
+          chip.classList.add('active');
+          chip.setAttribute('aria-selected', 'true');
+          state.dhikr = chip.getAttribute('data-dhikr') || 'سبحان الله';
+          state.target = Number(chip.getAttribute('data-target')) || 33;
+          render();
+        });
+      });
+
+      document.addEventListener('keydown', function (event) {
+        if (event.code === 'Space' && document.activeElement.tagName !== 'BUTTON' && document.activeElement.tagName !== 'A') {
+          event.preventDefault();
+          increment();
+        }
+      });
+
+      shareBtn.addEventListener('click', function () {
+        const url = window.location.href;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(url).then(function () {
+            showToast('تم نسخ رابط الصفحة — شاركه مع صحبك');
+          }).catch(function () {
+            fallbackCopy(url);
+          });
+        } else {
+          fallbackCopy(url);
+        }
+      });
+
+      function fallbackCopy(text) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+          showToast('تم نسخ رابط الصفحة — شاركه مع صحبك');
+        } catch (e) {
+          showToast('انسخ الرابط مباشرة من شريط المتصفح');
+        }
+        document.body.removeChild(ta);
+      }
+
+      render();
+    })();
+  </script>
+</body>
+</html>
